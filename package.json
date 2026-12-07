@@ -12,7 +12,11 @@
     "lint": "eslint src/",
     "format": "prettier --write .",
     "test": "node --test test/extract-posts.cjs test/main-process.cjs",
-    "typecheck": "tsc --noEmit"
+    "test:smoke": "node test/runtime-smoke.cjs",
+    "typecheck": "tsc --noEmit",
+    "verify:push": "pnpm typecheck && pnpm lint && pnpm test",
+    "verify:full": "pnpm verify:push && pnpm package && pnpm test:smoke",
+    "verify": "pnpm verify:full"
   },
   "keywords": [
     "webpost",

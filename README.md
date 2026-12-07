@@ -116,7 +116,19 @@ pnpm start
 
 ### Development checks and packaging
 
-Run the existing checks before packaging:
+Verification is split into a fast push gate and a full verification suite:
+
+```bash
+pnpm verify:push  # or: make verify-push (typecheck, lint, unit tests; no Electron build)
+pnpm verify:full  # or: make verify-full (verify:push + one Electron package build + runtime smoke)
+pnpm verify       # or: make verify (alias of verify:full)
+```
+
+On headless Linux, `make verify-full` automatically wraps `test/runtime-smoke.cjs`
+with `xvfb-run -a` when `DISPLAY` is unset and caps Node test concurrency to half
+the host CPU cores via `VERIFY_WORKERS`.
+
+You can also run each check individually:
 
 ```bash
 pnpm typecheck

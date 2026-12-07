@@ -38,15 +38,9 @@ jobs:
       - name: Install locked dependencies
         working-directory: .tmp/windows-package
         run: pnpm install --frozen-lockfile
-      - name: Check types
+      - name: Run fast push checks
         working-directory: .tmp/windows-package
-        run: pnpm typecheck
-      - name: Lint
-        working-directory: .tmp/windows-package
-        run: pnpm lint
-      - name: Run regression tests
-        working-directory: .tmp/windows-package
-        run: pnpm test
+        run: pnpm verify:push
       - name: Build the Windows installer
         working-directory: .tmp/windows-package
         run: pnpm make --platform=win32 --arch=x64
