@@ -2497,8 +2497,8 @@ packages:
     peerDependencies:
       tslib: '2'
 
-  glob@14.0.7:
-    resolution: {integrity: sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==}
+  glob@14.0.9:
+    resolution: {integrity: sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==}
     engines: {node: 18 || 20 || >=22}
 
   glob@7.2.3:
@@ -4729,7 +4729,7 @@ snapshots:
 
   '@electron/asar@4.3.1':
     dependencies:
-      glob: 14.0.7
+      glob: 14.0.9
       minimatch: 11.0.30
 
   '@electron/get@5.1.0(supports-color@8.1.1)':
@@ -7033,7 +7033,7 @@ snapshots:
     dependencies:
       tslib: 2.8.1
 
-  glob@14.0.7:
+  glob@14.0.9:
     dependencies:
       minimatch: 11.0.30
       minipass: 7.1.3
